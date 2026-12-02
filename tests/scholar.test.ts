@@ -32,6 +32,8 @@ test('citation dates use the publication date before presentation, never the sor
   assert.deepEqual(values(paper, 'publication_date'), []);
   paper.publication.publishedDate = '2024';
   assert.deepEqual(values(paper, 'publication_date'), ['2024']);
+  paper.publication.publishedDate = '2026-10';
+  assert.deepEqual(values(paper, 'publication_date'), ['2026/10']);
 });
 
 test('journal metadata handles DOI URLs, issue numbers, en dashes and single pages', () => {
@@ -54,6 +56,16 @@ test('journal metadata handles DOI URLs, issue numbers, en dashes and single pag
   assert.deepEqual(values(paper, 'firstpage'), ['e123']);
   assert.deepEqual(values(paper, 'lastpage'), []);
   assert.deepEqual(values(paper, 'doi'), []);
+});
+
+test('bulletin articles retain journal metadata and their local full-text PDF', () => {
+  const paper = papers.find((paper) => paper.core.id === '116')!;
+  assert.equal(paper.core.type, 'bulletin');
+  assert.deepEqual(values(paper, 'journal_title'), ['北海道情報大学紀要（研究ノート）']);
+  assert.deepEqual(values(paper, 'conference_title'), []);
+  assert.deepEqual(values(paper, 'volume'), ['38']);
+  assert.deepEqual(values(paper, 'publication_date'), ['2026/10']);
+  assert.deepEqual(values(paper, 'pdf_url'), [`${site}/hiu2026-shimizu/paper.pdf`]);
 });
 
 test('publication metadata omits empty values and removes legacy control characters', () => {

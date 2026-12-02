@@ -131,6 +131,8 @@ test('display categories merge domestic proceedings and reports and preserve Eng
     ['talk', 'en', 'international-conference', '国際学会'],
     ['article-journal', 'en', 'article-journal', '論文誌'],
     ['article-journal', 'ja', 'article-journal', '論文誌'],
+    ['bulletin', 'ja', 'bulletin', '紀要'],
+    ['bulletin', 'en', 'bulletin', '紀要'],
     ['preprint', 'ja', 'preprint', 'プレプリント'],
     ['preprint', 'en', 'preprint', 'プレプリント'],
     ['thesis', 'ja', 'thesis', '学位論文'],
@@ -149,6 +151,7 @@ test('category filters use displayed categories and category names are searchabl
     ['domestic-conference', '国内学会'],
     ['international-conference', '国際学会'],
     ['article-journal', '論文誌'],
+    ['bulletin', '紀要'],
     ['preprint', 'プレプリント'],
     ['presentation', '予稿なし発表'],
   ]) {
@@ -164,6 +167,7 @@ test('legacy category URLs resolve to the new merged categories', () => {
   assert.equal(readFilters(new URLSearchParams('type=paper-conference')).type, 'domestic-conference');
   assert.equal(readFilters(new URLSearchParams('type=report')).type, 'domestic-conference');
   assert.equal(readFilters(new URLSearchParams('type=talk')).type, 'presentation');
+  assert.equal(readFilters(new URLSearchParams('type=bulletin')).type, 'bulletin');
 });
 
 test('award names combine with author and venue searches without matching other presentations', () => {

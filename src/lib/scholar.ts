@@ -11,7 +11,7 @@ export function paperFullTextPath(paper: Paper, base = import.meta.env?.BASE_URL
 }
 
 function citationDate(value?: string): string | undefined {
-  const date = value?.trim().match(/^(\d{4})(?:-(\d{2})-(\d{2})(?:T.*)?)?$/);
+  const date = value?.trim().match(/^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T.*)?)?)?$/);
   return date ? [date[1], date[2], date[3]].filter(Boolean).join('/') : undefined;
 }
 
@@ -33,13 +33,13 @@ export function scholarMetadata(paper: Paper, site: URL | string, base = import.
   add('abstract_html_url', new URL(withBase(paperPath(paper), base), site).href);
 
   const venue = pub?.bookTitle?.trim() || pub?.bookTitleAbbr;
-  if (core.type === 'article-journal' || core.type === 'magazine' || core.type === 'report') {
+  if (core.type === 'article-journal' || core.type === 'bulletin' || core.type === 'magazine' || core.type === 'report') {
     add('journal_title', venue);
   } else if (core.type === 'paper-conference' || core.type === 'domestic-conference' || core.type === 'international-conference') {
     add('conference_title', venue);
   }
   add('volume', pub?.volume);
-  add('issue', pub?.issue || (core.type === 'article-journal' ? pub?.number : undefined));
+  add('issue', pub?.issue || (core.type === 'article-journal' || core.type === 'bulletin' ? pub?.number : undefined));
   const pages = pub?.page?.trim().match(/^([^\s–—-]+)(?:\s*[-–—]\s*([^\s–—-]+))?$/);
   if (pages) {
     add('firstpage', pages[1]);

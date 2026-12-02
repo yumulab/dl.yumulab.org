@@ -5,6 +5,7 @@ export const paperTypes = {
   'domestic-conference': { label: '国内学会', color: '#0199b4' },
   'international-conference': { label: '国際学会', color: '#165189' },
   'article-journal': { label: '論文誌', color: '#b3366a' },
+  bulletin: { label: '紀要', color: '#6e4e86' },
   preprint: { label: 'プレプリント', color: '#526d82' },
   thesis: { label: '学位論文', color: '#7e57c2' },
   magazine: { label: '雑誌記事', color: '#b26a13' },
@@ -72,7 +73,7 @@ export const papers: Paper[] = (records as Paper[]).filter((paper) => !paper.cor
 
 export function paperType(paper: Paper): keyof typeof paperTypes | 'other' {
   const { type, language } = paper.core;
-  if (type === 'article-journal' || type === 'preprint' || type === 'presentation') return type;
+  if (type === 'article-journal' || type === 'bulletin' || type === 'preprint' || type === 'presentation') return type;
   if (language === 'en') return 'international-conference';
   if (type === 'paper-conference' || type === 'report') return 'domestic-conference';
   if (type === 'talk') return 'presentation';

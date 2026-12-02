@@ -4270,5 +4270,41 @@
         "https://www.wiss.org/WISS2026/"
       ]
     }
+  },
+  {
+    "core": {
+      "id": "116",
+      "type": "bulletin",
+      "language": "ja",
+      "title": "オンデバイス推論によるトマト成熟度推定システムの開発",
+      "titleOfEnglish": "Development of a Tomato Maturity Estimation System Using On-Device Inference",
+      "authors": [
+        "清水 怜良",
+        "湯村 翼",
+        "栗原 純一"
+      ],
+      "abstract": "小型コンピュータ上で動作するオンデバイス推論によるトマト成熟度推定システムを開発した。成熟度推定モデルにはMobileNetV2を用いた深層学習モデルを採用し，「完熟」「半熟」「未熟」の3カテゴリ分類を行った。成熟度推定モデルを5分割層化交差検証で評価した結果，正解率86.93%を達成した。TensorFlow Lite形式へ変換したモデルを用い，Raspberry Pi上で動作する成熟度判定アプリケーションを実装した。照明条件を変化させた屋内環境下で評価を行い，実環境適用に向けた課題を整理した。",
+      "keywords": [
+        "農業支援システム（Agricultural Support System）",
+        "深層学習（Deep Learning）",
+        "オンデバイス推論（On-Device Inference）",
+        "MobileNetV2"
+      ],
+      "externalUrl": "https://hiulibrary.do-johodai.ac.jp/kiyou/2519/",
+      "thumbnail": "/images/papers/116.jpg",
+      "sortingDate": "2026-10-01T00:00:00.000Z"
+    },
+    "publication": {
+      "bookTitle": "北海道情報大学紀要（研究ノート）",
+      "bookTitleAbbr": "北海道情報大学紀要（研究ノート）",
+      "volume": "38",
+      "page": "101-108",
+      "publishedDate": "2026-10",
+      "publisher": "北海道情報大学"
+    },
+    "files": {
+      "paper": "/pdfs/116.pdf",
+      "paperSource": "https://hiulibrary.do-johodai.ac.jp/uploads/2026/11/38-9.pdf"
+    }
   }
 ]
